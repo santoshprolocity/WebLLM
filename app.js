@@ -58,7 +58,7 @@ generateBtn.addEventListener('click', async () => {
         const reply = await engine.chat.completions.create({
             messages,
             temperature: 0.7,
-            max_tokens: 512,
+            max_tokens: 128,
             stream: true,
         });
         
