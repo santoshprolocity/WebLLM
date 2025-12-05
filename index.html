@@ -11,6 +11,28 @@
             margin: 2rem auto; 
             padding: 0 1rem;
         }
+        .model-selector {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: #f9f9f9;
+            border-radius: 4px;
+        }
+        .model-selector label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+        select {
+            width: 100%;
+            padding: 0.5rem;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        .model-info {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 0.5rem;
+        }
         textarea { 
             width: 100%; 
             box-sizing: border-box; 
@@ -42,6 +64,16 @@
         .progress {
             color: #0066cc;
         }
+        .load-btn {
+            background: #0066cc;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            margin-top: 0.5rem;
+        }
+        .load-btn:disabled {
+            background: #ccc;
+        }
     </style>
 </head>
 <body>
@@ -51,11 +83,23 @@
         using WebGPU and WebLLM.
     </p>
     
+    <div class="model-selector">
+        <label for="model-select">Choose AI Model:</label>
+        <select id="model-select">
+            <option value="TinyLlama-1.1B-Chat-v1.0-q4f16_1-MLC">TinyLlama 1.1B (Fastest - ~600MB)</option>
+            <option value="Phi-2-q4f16_1-MLC">Phi-2 2.7B (Fast - ~1.6GB)</option>
+            <option value="Phi-3-mini-4k-instruct-q4f32_1-MLC" selected>Phi-3 Mini (Balanced - ~2GB)</option>
+            <option value="Phi-3-mini-4k-instruct-q4f16_1-MLC">Phi-3 Mini High Quality (Slower - ~2.4GB)</option>
+        </select>
+        <div class="model-info" id="model-info">Phi-3 Mini provides the best balance of speed and quality for your GTX 1050 Max-Q</div>
+        <button id="load-model-btn" class="load-btn">Load Selected Model</button>
+    </div>
+    
     <textarea id="prompt-input" rows="4" placeholder="Type your prompt here..."></textarea>
     <button id="generate-btn" disabled>Generate</button>
     
     <h3>Output:</h3>
-    <div id="status">Initializing...</div>
+    <div id="status">Select and load a model to begin...</div>
     <div id="output"></div>
 
     <script type="module" src="app.js"></script>
